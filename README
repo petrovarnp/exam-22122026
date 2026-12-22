@@ -1,1 +1,24 @@
-Exam project
+# LeadPredictor
+
+A responsive campaign calculator inspired by the supplied dashboard reference.
+It estimates customers from target revenue and average order value, then works
+backwards through lead and prospect response rates to estimate the outreach
+required.
+
+## Run locally
+
+Open `index.html` in a browser. The app is static and has no build step or
+runtime dependencies.
+
+## Calculation
+
+- Customers = total revenue / average order value
+- Leads = customers * 100 / lead response rate
+- Prospects = leads * 100 / prospect response rate
+
+Change the campaign inputs, response-rate sliders, language, or currency to
+update the forecast and monthly chart.
+
+## Netlify
+
+Deploy this folder as a static site with the publish directory set to `.`.

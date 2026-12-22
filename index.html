@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#182333">
+    <title>LeadPredictor — Campaign calculator</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="brand">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <h1>Lead<span>Predictor</span></h1>
+      </header>
+
+      <div class="dashboard">
+        <aside class="settings panel" aria-label="Campaign settings">
+          <label class="field">
+            <span data-copy="language">Language</span>
+            <span class="select-wrap">
+              <span class="field-icon" aria-hidden="true">▣</span>
+              <select id="language" aria-label="Language">
+                <option value="en">🇬🇧 English</option>
+                <option value="bg">🇧🇬 Български</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span data-copy="currency">Currency</span>
+            <span class="select-wrap">
+              <span class="field-icon currency-icon" aria-hidden="true">$</span>
+              <select id="currency" aria-label="Currency">
+                <option value="USD">US Dollar</option>
+                <option value="EUR">Euro</option>
+                <option value="GBP">British Pound</option>
+              </select>
+            </span>
+          </label>
+
+          <label class="field">
+            <span data-copy="start">Campaign Start</span>
+            <span class="input-wrap">
+              <input id="campaign-start" type="date" value="2026-05-08" aria-label="Campaign start date">
+            </span>
+          </label>
+
+          <label class="field">
+            <span data-copy="end">Campaign End</span>
+            <span class="input-wrap">
+              <input id="campaign-end" type="date" value="2026-11-04" aria-label="Campaign end date">
+            </span>
+          </label>
+
+          <label class="field">
+            <span data-copy="revenue">Total Revenue</span>
+            <span class="input-wrap money-wrap">
+              <span class="field-icon currency-symbol" aria-hidden="true">$</span>
+              <input id="revenue" type="number" min="0" step="100" value="10000" inputmode="decimal" aria-label="Total revenue">
+            </span>
+          </label>
+
+          <label class="field">
+            <span data-copy="orderValue">Avg. Order Value</span>
+            <span class="input-wrap money-wrap">
+              <span class="field-icon currency-symbol" aria-hidden="true">$</span>
+              <input id="order-value" type="number" min="0" step="50" value="1000" inputmode="decimal" aria-label="Average order value">
+            </span>
+          </label>
+        </aside>
+
+        <section class="main-content" aria-label="Campaign forecast">
+          <div class="overview panel">
+            <section class="chart-area" aria-labelledby="chart-title">
+              <h2 class="sr-only" id="chart-title">Monthly campaign forecast</h2>
+              <div id="chart" class="chart" role="img" aria-label="Monthly prospects, leads and customers forecast"></div>
+            </section>
+
+            <section class="summary-cards" aria-label="Campaign totals">
+              <article class="summary-card prospects-card">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true">▰</span><h2 data-copy="prospects">Prospects</h2></div>
+                <strong id="prospects-total">125</strong>
+                <div class="progress-track"><span id="prospects-progress"></span></div>
+              </article>
+              <article class="summary-card leads-card">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true">♟</span><h2 data-copy="leads">Leads</h2></div>
+                <strong id="leads-total">25</strong>
+                <div class="progress-track"><span id="leads-progress"></span></div>
+              </article>
+              <article class="summary-card customers-card">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true">♜</span><h2 data-copy="customers">Customers</h2></div>
+                <strong id="customers-total">10</strong>
+                <div class="progress-track"><span id="customers-progress"></span></div>
+              </article>
+            </section>
+          </div>
+
+          <section class="rates panel" aria-label="Response rates">
+            <label class="slider-field">
+              <span class="slider-heading"><span data-copy="leadRate">Lead Response Rate</span><output id="lead-rate-output" for="lead-rate">40.00%</output></span>
+              <input id="lead-rate" type="range" min="1" max="100" step="1" value="40" aria-label="Lead response rate">
+            </label>
+            <label class="slider-field">
+              <span class="slider-heading"><span data-copy="prospectRate">Prospect Response Rate</span><output id="prospect-rate-output" for="prospect-rate">20.00%</output></span>
+              <input id="prospect-rate" type="range" min="1" max="100" step="1" value="20" aria-label="Prospect response rate">
+            </label>
+          </section>
+        </section>
+      </div>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
